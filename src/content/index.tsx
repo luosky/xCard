@@ -544,6 +544,11 @@ const EditorOverlay = ({ data, onClose }: { data: TweetData, onClose: () => void
                     transform: 'none',
                     left: '0',
                     top: '0',
+                    // html-to-image writes options.width/height (offsetWidth/offsetHeight,
+                    // which already include padding) onto the content-box clone. Without
+                    // border-box the padding is counted twice, shifting the card toward
+                    // bottom-right and clipping it. Keep the clone box model consistent.
+                    boxSizing: 'border-box',
                     boxShadow: transparentExport ? 'none' : undefined
                 }
             });
@@ -599,6 +604,11 @@ const EditorOverlay = ({ data, onClose }: { data: TweetData, onClose: () => void
                     transform: 'none',
                     left: '0',
                     top: '0',
+                    // html-to-image writes options.width/height (offsetWidth/offsetHeight,
+                    // which already include padding) onto the content-box clone. Without
+                    // border-box the padding is counted twice, shifting the card toward
+                    // bottom-right and clipping it. Keep the clone box model consistent.
+                    boxSizing: 'border-box',
                     boxShadow: transparentExport ? 'none' : undefined
                 }
             });
